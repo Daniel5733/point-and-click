@@ -10,6 +10,7 @@ import { ARRIVALS } from './scenes.js';
 import { HESK } from './hesk.js';
 import { choose, greet, topics } from './dialogue.js';
 import { newState } from './savestate.js';
+import { ITEMS } from './items.js';
 
 const TALKERS = { hesk: HESK };
 
@@ -83,6 +84,13 @@ export class Game {
     selectItem(this.state, id);
   }
 
+  /** Right click on an item: Tamsin says what it is. */
+  lookItem(id) {
+    if (this.mode !== 'play' || this.line) return;
+    const it = ITEMS[id];
+    if (it) this.queue.push({ say: 'tamsin', text: it.look(this.state) });
+  }
+
   skipLine() {
     this.line = null;
   }
@@ -93,11 +101,13 @@ export class Game {
   }
 
   topics() {
-    return this.mode === 'talk' && !this.line && this.queue.length === 0 ? topics(this.talker, this.state) : [];
+    // Topics show while the last line is still up, so a quick reader can answer at once.
+    return this.mode === 'talk' && this.queue.length === 0 && !this.byeAfter ? topics(this.talker, this.state) : [];
   }
 
   chooseTopic(id) {
-    if (this.mode !== 'talk' || this.line || this.queue.length) return;
+    if (this.mode !== 'talk' || this.queue.length || this.byeAfter) return;
+    this.line = null;
     const { beats, bye } = choose(this.talker, this.state, id);
     this.queue.push(...beats);
     this.byeAfter = bye;
