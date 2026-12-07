@@ -16,7 +16,7 @@ export const SCENES = {
     hotspots: [
       {
         id: 'hesk', name: 'Old Hesk', kind: 'npc', ...rect(712, 318, 96, 128),
-        stand: { x: 660, y: 452 }, face: 1, label: [760, 300],
+        stand: { x: 640, y: 456 }, face: 1, label: [762, 474],
       },
       {
         id: 'bucket', name: 'Bait Bucket', ...rect(818, 404, 56, 56),
@@ -28,8 +28,8 @@ export const SCENES = {
         when: (s) => !s.flags.gullFed,
       },
       {
-        id: 'bosunMast', name: 'The Bosun', ...rect(842, 150, 64, 60),
-        stand: { x: 840, y: 440 }, face: 1, label: [874, 140],
+        id: 'bosunMast', name: 'The Bosun', kind: 'npc', ...rect(838, 84, 96, 74),
+        stand: { x: 840, y: 440 }, face: 1, label: [890, 180],
         when: (s) => Boolean(s.flags.gullFed),
       },
       {
@@ -41,11 +41,11 @@ export const SCENES = {
         stand: { x: 860, y: 432 }, face: 1, label: [890, 310],
       },
       {
-        id: 'lighthouse', name: 'Gullmere Light', ...rect(84, 14, 116, 270),
+        id: 'lighthouse', name: 'Gullmere Light', scenery: true, ...rect(84, 14, 116, 270),
         stand: { x: 230, y: 440 }, face: -1, label: [142, 120],
       },
       {
-        id: 'sea', name: 'The Fog', ...rect(250, 150, 560, 210),
+        id: 'sea', name: 'The Fog', scenery: true, ...rect(250, 150, 560, 210),
         stand: { x: 560, y: 420 }, face: 1, label: [620, 200],
       },
     ],
@@ -81,7 +81,7 @@ export const SCENES = {
         stand: { x: 96, y: 450 }, face: -1, label: [76, 198], exitTo: 'quay',
       },
       {
-        id: 'window', name: 'Window', ...rect(600, 120, 92, 110),
+        id: 'window', name: 'Window', scenery: true, ...rect(600, 120, 92, 110),
         stand: { x: 640, y: 440 }, face: 1, label: [646, 106],
       },
     ],
@@ -108,7 +108,7 @@ export const SCENES = {
         stand: { x: 165, y: 458 }, face: -1, label: [165, 412], exitTo: 'storeroom',
       },
       {
-        id: 'town', name: 'Gullmere Town', ...rect(36, 104, 250, 190),
+        id: 'town', name: 'Gullmere Town', scenery: true, ...rect(36, 104, 250, 190),
         stand: { x: 200, y: 440 }, face: -1, label: [160, 92],
       },
     ],

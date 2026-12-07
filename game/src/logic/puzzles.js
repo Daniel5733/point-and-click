@@ -26,6 +26,11 @@ export function respond(state, id, verb, item) {
   return [T('I can\'t do much with that.')];
 }
 
+const READ_LOG = [
+  { page: 'logbook' }, set('readLog'),
+  T('Flowers, never fish. And Hesk has the spare wick.'),
+];
+
 const NO_USE = [
   'That won\'t help here.',
   'I don\'t think Abel would do that.',
@@ -47,7 +52,7 @@ export const RESPONSES = {
       ],
       can: (s) =>
         s.flags.oil === 'colza'
-          ? [H('Flower oil, gold as honey. You read his book. Good girl.')]
+          ? [H('Flower oil, gold as honey. You read his book, keeper.')]
           : s.flags.oil === 'fish'
             ? [H('Fish oil?! Pour that in Abel\'s lamp and you\'ll smoke the glass black.')]
             : [H('Empty can, empty lamp. The barrels are in the store, under the stairs.')],
@@ -113,8 +118,8 @@ export const RESPONSES = {
 
   // ---------------------------------------------------------------- the oil store
   logbook: {
-    look: () => [{ page: 'logbook' }, set('readLog')],
-    use: () => [{ page: 'logbook' }, set('readLog')],
+    look: () => READ_LOG,
+    use: () => READ_LOG,
   },
   hook: {
     look: () => [T('An oil can on its hook, long spout and all.')],
