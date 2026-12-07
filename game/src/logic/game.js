@@ -43,7 +43,12 @@ export class Game {
 
   /** A pointer press in scene coordinates. `look` is a right click; `hurry` a double click. */
   click(x, y, { look = false, hurry = false } = {}) {
-    if (this.line) return this.skipLine();
+    // A click during a line skips it; on the last line of a sequence it also acts at once,
+    // so nobody waits for Tamsin to finish talking before walking off.
+    if (this.line) {
+      this.skipLine();
+      if (this.queue.length) return;
+    }
     if (this.mode === 'page') return this.closePage();
     if (this.mode !== 'play') return;
     const h = hotspotAt(this.state, x, y);
