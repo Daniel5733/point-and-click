@@ -8,6 +8,7 @@ import { Audio } from './ui/audio.js';
 import { Controls } from './ui/controls.js';
 import { listen } from './ui/input.js';
 import { SHOTS } from './ui/shots.js';
+import { topicRect } from './ui/overlays.js';
 
 const canvas = document.getElementById('game');
 const status = document.getElementById('status');
@@ -53,8 +54,8 @@ if (shotName && SHOTS[shotName]) {
   clock = shot.t;
   if (shot.topicPointer) {
     const i = app.game.topics().findIndex((tp) => tp.id === shot.topicPointer);
-    const n = app.game.topics().length;
-    shot.pointer = { x: 880, y: 600 - 14 - n * 31 + i * 31 + 14 };
+    const [x, y, w, h] = topicRect(i, app.game.topics().length);
+    shot.pointer = { x: x + w - 30, y: y + h / 2 };
   }
   controls.pointer = shot.pointer;
   app.ui.showAll = Boolean(shot.showAll);

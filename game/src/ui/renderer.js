@@ -9,6 +9,7 @@ import { ellipse, roundRect } from '../art/paint.js';
 import { CREAM, FONT_SERIF, GOLD, INK } from '../art/palette.js';
 import { depthScale } from '../logic/walking.js';
 import { sentenceFor } from '../logic/hotspots.js';
+import { heskMemories } from '../logic/hesk.js';
 import { drawSpeech } from './speech.js';
 import { drawHud } from './hud.js';
 import { drawCursor } from './cursor.js';
@@ -127,7 +128,7 @@ export class Renderer {
 
     drawHud(ctx, state, { sentence: view.sentence, hoverSlot: view.hoverSlot });
     const topics = game.topics();
-    if (topics.length) drawTopics(ctx, topics, view.topicHover, 'Old Hesk');
+    if (topics.length) drawTopics(ctx, topics, view.topicHover, 'Old Hesk', heskMemories(state));
     if (game.mode === 'page') drawPage(ctx);
     if (game.mode === 'ended') drawEnding(ctx, state);
     if (view.title) drawTitle(ctx, view.hasSave, t);

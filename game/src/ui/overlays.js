@@ -10,8 +10,8 @@ const TOPIC_H = 31;
 
 /** Topic rows sit over the inventory strip, growing upward. */
 export function topicRect(i, n) {
-  const top = 600 - 14 - n * TOPIC_H;
-  return [150, top + i * TOPIC_H, 790, TOPIC_H - 3];
+  const top = 600 - 14 - Math.max(n, 4) * TOPIC_H;
+  return [150, top + i * TOPIC_H, 520, TOPIC_H - 3];
 }
 
 export function topicAt(x, y, n) {
@@ -31,7 +31,7 @@ function panel(ctx, x, y, w, h, fill = '#16111c') {
   ctx.stroke();
 }
 
-export function drawTopics(ctx, topics, hover, who) {
+export function drawTopics(ctx, topics, hover, who, memories = []) {
   const n = topics.length;
   const [, top] = topicRect(0, n);
   panel(ctx, 10, top - 12, 940, 600 - top + 6);
@@ -41,6 +41,16 @@ export function drawTopics(ctx, topics, hover, who) {
   ctx.font = `bold 19px ${FONT_SERIF}`;
   ctx.fillStyle = '#ff9f86';
   ctx.fillText(who, 26, top + 38);
+  // What she remembers, in its own column.
+  ctx.fillStyle = 'rgba(255,159,134,0.12)';
+  roundRect(ctx, 690, top - 4, 250, 600 - top - 6, 8);
+  ctx.fill();
+  ctx.font = `bold 17px ${FONT_SERIF}`;
+  ctx.fillStyle = '#ff9f86';
+  ctx.fillText('She remembers you:', 702, top + 17);
+  ctx.font = `bold italic 17px ${FONT_SERIF}`;
+  ctx.fillStyle = CREAM;
+  memories.slice(-4).forEach((m, i) => ctx.fillText(`· ${m}`, 702, top + 42 + i * 24));
   topics.forEach((tp, i) => {
     const [x, y, w, h] = topicRect(i, n);
     if (i === hover) {

@@ -9,6 +9,19 @@ const H = (text) => say('hesk', text);
 const T = (text) => say('tamsin', text);
 const once = (key) => ({ seen: key });
 
+/** What Hesk remembers about Tamsin, as short notes for the conversation panel. */
+export function heskMemories(s) {
+  const f = s.flags;
+  const notes = [];
+  if (f.tookHerring) notes.push(f.apologized ? 'Took her herring, said sorry' : 'Took her herring, unasked');
+  if (f.askedHerring) notes.push('Asked for a herring nicely');
+  if (f.gullFed) notes.push('Outwitted the Bosun');
+  if (f.doorUnlocked) notes.push("Opened Abel's door");
+  if (f.fishMishaps) notes.push('Smoked the lens with fish oil');
+  if (f.gotWick) notes.push('Was given her lantern wick');
+  return notes.length ? notes : ['Nothing yet: a stranger'];
+}
+
 export const HESK = {
   id: 'hesk',
   greetings: [
