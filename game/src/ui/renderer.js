@@ -194,19 +194,19 @@ export class Renderer {
         ctx.stroke();
       }
       const text = hot ? sentenceFor(h, cursorVerb, game.state) : h.name;
-      ctx.font = `bold ${hot ? 18 : 15}px ${FONT_SERIF}`;
+      ctx.font = `bold ${hot ? 19 : 17}px ${FONT_SERIF}`;
       const tw = ctx.measureText(text).width + 20;
       const [lx, ly] = h.label;
       const bx = Math.min(950 - tw, Math.max(10, lx - tw / 2));
       const by = Math.max(4, ly - 16);
-      roundRect(ctx, bx, by, tw, hot ? 28 : 24, 12);
+      roundRect(ctx, bx, by, tw, hot ? 29 : 26, 12);
       ctx.fillStyle = hot ? 'rgba(242,164,60,0.95)' : 'rgba(23,19,31,0.86)';
       ctx.fill();
       ctx.lineWidth = 2;
       ctx.strokeStyle = hot ? INK : 'rgba(255,215,122,0.8)';
       ctx.stroke();
       ctx.fillStyle = hot ? INK : CREAM;
-      ctx.fillText(text, bx + 10, by + (hot ? 20 : 17));
+      ctx.fillText(text, bx + 10, by + (hot ? 21 : 19));
     }
   }
 }
