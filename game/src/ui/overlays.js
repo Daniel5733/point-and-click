@@ -155,7 +155,7 @@ export function drawTitle(ctx, hasSave, t) {
   ctx.lineJoin = 'round';
   ctx.font = `italic 22px ${FONT_SERIF}`;
   ctx.fillStyle = '#e8c9a0';
-  ctx.fillText('a point and click adventure in fog and lamplight', 600, 186);
+  ctx.fillText('a point and click adventure in fog and lamplight', 600, 206);
   ctx.font = `bold 52px ${FONT_SERIF}`;
   ctx.lineWidth = 8;
   ctx.strokeStyle = INK;
@@ -166,7 +166,10 @@ export function drawTitle(ctx, hasSave, t) {
   ctx.fillText('Gullmere Light', 600, 162);
   ctx.font = `bold 24px ${FONT_SERIF}`;
   ctx.fillStyle = `rgba(244,228,193,${0.7 + 0.3 * Math.sin(t * 3)})`;
-  ctx.fillText(hasSave ? 'Click to continue  ·  N for a new game' : 'Click or press Enter to begin', 600, 240);
+  const begin = hasSave ? 'Click to continue  ·  N for a new game' : 'Click or press Enter to begin';
+  ctx.lineWidth = 5;
+  ctx.strokeText(begin, 600, 256);
+  ctx.fillText(begin, 600, 256);
   ctx.textAlign = 'left';
 }
 

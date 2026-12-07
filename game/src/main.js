@@ -33,6 +33,7 @@ const app = {
   startFromTitle(fresh) {
     if (fresh || this.game.state.ended) this.restart();
     this.ui.title = false;
+    this.game.start();
   },
   restart() {
     clearStorage();
@@ -40,6 +41,7 @@ const app = {
     this.ui.menu = false;
     this.ui.title = false;
     for (const k of Object.keys(anims)) delete anims[k];
+    this.game.start();
   },
 };
 const controls = new Controls(app);

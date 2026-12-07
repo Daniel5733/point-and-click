@@ -26,6 +26,11 @@ try {
   await b.send('Page.reload');
   await wait(800);
   await click(480, 300); // title
+  await wait(300);
+  await key(' ', 'Space'); // skip Tamsin's two opening lines
+  await wait(100);
+  await key(' ', 'Space');
+  await wait(100);
   await click(846, 432); // bait bucket
   await wait(6000);
   let s = await save();

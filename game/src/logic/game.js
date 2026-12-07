@@ -3,7 +3,7 @@
 // feeds it input; tools/playtest.mjs drives the same object through the whole story in Node.
 
 import { activeHotspots, hotspotAt, hotspotById, verbFor } from './hotspots.js';
-import { respond } from './puzzles.js';
+import { INTRO, respond } from './puzzles.js';
 import { addItem, removeItem, selectItem } from './inventory.js';
 import { clampToFloor, stepWalk } from './walking.js';
 import { ARRIVALS } from './scenes.js';
@@ -87,6 +87,11 @@ export class Game {
   selectItem(id) {
     if (this.mode !== 'play') return;
     selectItem(this.state, id);
+  }
+
+  /** Begin play: a new game opens with Tamsin's own words on what must be done. */
+  start() {
+    if (!this.state.flags.introDone) this.queue.push(...INTRO);
   }
 
   /** Right click on an item: Tamsin says what it is. */

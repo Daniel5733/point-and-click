@@ -26,6 +26,13 @@ export function respond(state, id, verb, item) {
   return [T('I can\'t do much with that.')];
 }
 
+/** Tamsin's opening lines on a new game: who she is, what is wrong, what she must do. */
+export const INTRO = [
+  set('introDone'),
+  T("Abel's off to the mainland with his fever, the ferry's lost in the fog... and the light is dark."),
+  T('My first night as keeper. Right, Tamsin. Get that lamp lit.'),
+];
+
 const READ_LOG = [
   { page: 'logbook' }, set('readLog'),
   T('Flowers, never fish. And Hesk has the spare wick.'),
