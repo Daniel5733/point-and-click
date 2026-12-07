@@ -30,16 +30,20 @@ then open http://localhost:8080 in desktop Chrome.
 | Right click | Look |
 | Click an item, then a hotspot | Use the item on it |
 | Tab (hold) | Show every hotspot |
+| Space / Enter | Skip a line (a click skips it too) |
 | ← / → , Enter, L | Cycle hotspots, use, look (keyboard play) |
-| 1–4, I | Pick an item, open/close the inventory |
+| 1–6, I | Pick an item / cycle the item in hand (right-click an item to look at it) |
 | Esc | Menu (resume, restart, sound) |
 
 ## Layout
 
 - `game/` the game: `index.html` and small ES modules under `game/src/` (logic in `game/src/logic/`,
   painting in `game/src/art/`, the browser shell in `game/src/ui/`).
-- `tools/playtest.mjs` walks the whole solution through the game logic in Node.
-- `tools/shoot.mjs` takes the screenshots from the real game in headless Chrome (`shots.json`).
+- `tools/playtest.mjs` walks the whole solution (a polite and a cheeky route) through the game logic in Node.
+- `tools/smoke.mjs` plays the opening in headless Chrome with real mouse and keyboard events.
+- `tools/shoot.mjs` takes the screenshots from the real game in headless Chrome: each is a
+  scripted state opened by a URL hash (`#shot=cover`, `talk`, `puzzle`, `ending`, see `shots.json`).
+- `tools/gate-check.mjs out` checks an output directory against the gate's rows.
 - `main.ts` hands the entry in: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`.
 
 ## License

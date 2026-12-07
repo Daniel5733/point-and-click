@@ -12,7 +12,7 @@ export class Controls {
   constructor(app) {
     this.app = app; // { game, audio, restart(), newGame(), ui: { title, menu, showAll } }
     this.pointer = null;
-    this.focus = -1; // keyboard-chosen hotspot index
+    this.focusedId = null; // the hotspot the arrow keys last picked
   }
 
   get game() {
@@ -55,7 +55,7 @@ export class Controls {
 
   move(p) {
     this.pointer = p;
-    this.focus = -1;
+    this.focusedId = null;
   }
 
   leave() {

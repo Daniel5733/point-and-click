@@ -44,6 +44,15 @@ try {
   await key('Escape');
   await key('Tab');
   await click(140, 340, 'right'); // look at the door
+  await wait(300);
+  await key('ArrowRight');
+  await key('ArrowRight');
+  await key('l', 'KeyL'); // keyboard look at the picked hotspot
+  await wait(300);
+  await key('i', 'KeyI'); // the key in hand
+  await key('ArrowLeft');
+  await key('Enter');
+  await wait(2500);
   await wait(400);
   assert.deepEqual(b.errors, [], 'the page threw');
   console.log('smoke ok: real input took the herring and the key, no page errors');

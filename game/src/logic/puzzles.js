@@ -88,8 +88,8 @@ export const RESPONSES = {
     talk: () => [T('Evening, Bosun. Could I have that key?'), { sfx: 'gull' }, B('KYAK. KYAK.'), T('I\'ll take that as "make me an offer".')],
     items: {
       herring: () => [
-        { take: 'herring' }, { sfx: 'gull' }, { anim: 'gullTrade' },
-        B('KYAAAK!'), set('gullFed'), { give: 'key' }, { sfx: 'key' },
+        { take: 'herring' }, { sfx: 'gull' }, set('gullFed'), { anim: 'gullTrade' },
+        B('KYAAAK!'), { give: 'key' }, { sfx: 'key' },
         T('A fair trade! Abel\'s key, red ribbon and all.'),
       ],
     },
